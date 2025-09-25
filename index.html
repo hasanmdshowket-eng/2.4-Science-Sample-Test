@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Science Practice Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .question-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .question-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .question-title {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .question-subtitle-th {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+        .option-label {
+            display: block;
+            background-color: #f9fafb;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        .option-label:hover {
+            background-color: #f3f4f6;
+        }
+        input[type="radio"]:checked + .option-label,
+        input[type="radio"]:checked + .option-label-tf {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+        .section-header {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .submit-btn {
+            background-color: #0ea5e9;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background-color: #0284c7;
+        }
+        .report-section {
+            display: none;
+        }
+        .report-card {
+             background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .feedback-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .feedback-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981; /* Green for strengths */
+        }
+        .feedback-list.weakness li::before {
+            content: '✗';
+            color: #ef4444; /* Red for weaknesses */
+        }
+        .feedback-list.improvement li::before {
+            content: '→';
+            color: #f59e0b; /* Amber for improvements */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f9fafb;
+        }
+        .correct-answer-cell {
+            background-color: #d1fae5;
+        }
+        .incorrect-answer-cell {
+            background-color: #fee2e2;
+        }
+        .bilingual-text {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">General Science Practice Test</h1>
+            <p class="text-gray-600 mt-2">Subject: General Science (Mixtures, Separation, Solutions)</p>
+        </header>
+
+        <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md mb-8" role="alert">
+            <p class="font-bold">Instructions / <span class="bilingual-text">คำชี้แจง</span></p>
+            <ul class="list-disc list-inside mt-2">
+                <li>Answer all questions. / <span class="bilingual-text">ตอบคำถามทุกข้อ</span></li>
+                <li>Total Marks: 50</li>
+                 <li>Time: 40–45 minutes</li>
+                <li>Round to 2 significant figures unless stated. / <span class="bilingual-text">ปัดเป็นเลขนัยสำคัญ 2 ตำแหน่ง</span></li>
+            </ul>
+        </div>
+
+        <form id="quizForm">
+            <!-- SECTION A -->
+            <section id="sectionA">
+                <h2 class="section-header">SECTION A — Multiple Choice (21 marks)</h2>
+                
+                <!-- A1 -->
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">A1. Core facts & understanding (8 marks)</h3>
+                    <div class="space-y-4">
+                        <!-- Question A1.1 -->
+                        <div>
+                            <p class="question-title">1. Which method best separates dye from water?</p>
+                            <p class="question-subtitle-th">วิธีใดเหมาะที่สุดในการแยก สีย้อม ออกจากน้ำ</p>
+                            <div class="mt-2 space-y-2">
+                                <label><input type="radio" name="a1_1" value="A" class="hidden"> <span class="option-label">A) Filtration</span></label>
+                                <label><input type="radio" name="a1_1" value="B" class="hidden"> <span class="option-label">B) Paper chromatography</span></label>
+                                <label><input type="radio" name="a1_1" value="C" class="hidden"> <span class="option-label">C) Decantation</span></label>
+                                <label><input type="radio" name="a1_1" value="D" class="hidden"> <span class="option-label">D) Magnet separation</span></label>
+                            </div>
+                        </div>
+                        <!-- Add other A1 questions similarly -->
+                        <div><p class="question-title">2. The mobile phase in paper chromatography is…</p><p class="question-subtitle-th">เฟส เคลื่อนที่ ในโครมาโทกราฟีกระดาษคือ…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_2" value="A" class="hidden"><span class="option-label">A) Solvent</span></label><label><input type="radio" name="a1_2" value="B" class="hidden"><span class="option-label">B) Paper</span></label><label><input type="radio" name="a1_2" value="C" class="hidden"><span class="option-label">C) Sample spot</span></label><label><input type="radio" name="a1_2" value="D" class="hidden"><span class="option-label">D) Baseline</span></label></div></div>
+                        <div><p class="question-title">3. Gas solubility in water generally…</p><p class="question-subtitle-th">ความสามารถในการละลายของก๊าซในน้ำ โดยทั่วไป…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_3" value="A" class="hidden"><span class="option-label">A) Increases with temperature</span></label><label><input type="radio" name="a1_3" value="B" class="hidden"><span class="option-label">B) Decreases with temperature</span></label><label><input type="radio" name="a1_3" value="C" class="hidden"><span class="option-label">C) Is unaffected by pressure</span></label><label><input type="radio" name="a1_3" value="D" class="hidden"><span class="option-label">D) Is the same for all gases</span></label></div></div>
+                        <div><p class="question-title">4. A separating funnel is used to…</p><p class="question-subtitle-th">กรวยแยกชั้นใช้เพื่อ…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_4" value="A" class="hidden"><span class="option-label">A) Separate two miscible liquids</span></label><label><input type="radio" name="a1_4" value="B" class="hidden"><span class="option-label">B) Separate two immiscible liquids</span></label><label><input type="radio" name="a1_4" value="C" class="hidden"><span class="option-label">C) Collect crystals</span></label><label><input type="radio" name="a1_4" value="D" class="hidden"><span class="option-label">D) Measure Rf</span></label></div></div>
+                        <div><p class="question-title">5. In a solution, the component present in larger amount is…</p><p class="question-subtitle-th">ในสารละลาย องค์ประกอบที่มีปริมาณมากกว่า คือ…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_5" value="A" class="hidden"><span class="option-label">A) Solute</span></label><label><input type="radio" name="a1_5" value="B" class="hidden"><span class="option-label">B) Solvent</span></label><label><input type="radio" name="a1_5" value="C" class="hidden"><span class="option-label">C) Emulsion</span></label><label><input type="radio" name="a1_5" value="D" class="hidden"><span class="option-label">D) Suspension</span></label></div></div>
+                        <div><p class="question-title">6. Steam distillation is especially suitable for…</p><p class="question-subtitle-th">การกลั่นด้วยไอน้ำเหมาะกับ…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_6" value="A" class="hidden"><span class="option-label">A) Table salt</span></label><label><input type="radio" name="a1_6" value="B" class="hidden"><span class="option-label">B) Essential oils</span></label><label><input type="radio" name="a1_6" value="C" class="hidden"><span class="option-label">C) Copper(II) sulfate</span></label><label><input type="radio" name="a1_6" value="D" class="hidden"><span class="option-label">D) Sand</span></label></div></div>
+                        <div><p class="question-title">7. The baseline in chromatography must be drawn with a pencil because…</p><p class="question-subtitle-th">เส้นฐานในโครมาโทกราฟีต้องขีดด้วยดินสอเพราะ…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_7" value="A" class="hidden"><span class="option-label">A) It’s cheaper</span></label><label><input type="radio" name="a1_7" value="B" class="hidden"><span class="option-label">B) Graphite doesn’t dissolve</span></label><label><input type="radio" name="a1_7" value="C" class="hidden"><span class="option-label">C) It dries faster</span></label><label><input type="radio" name="a1_7" value="D" class="hidden"><span class="option-label">D) It pushes the spots</span></label></div></div>
+                        <div><p class="question-title">8. Fractionating columns improve separation by providing…</p><p class="question-subtitle-th">คอลัมน์กลั่นช่วยการแยกโดยให้…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a1_8" value="A" class="hidden"><span class="option-label">A) Extra heating</span></label><label><input type="radio" name="a1_8" value="B" class="hidden"><span class="option-label">B) Repeated vapor–liquid equilibrations</span></label><label><input type="radio" name="a1_8" value="C" class="hidden"><span class="option-label">C) Vacuum</span></label><label><input type="radio" name="a1_8" value="D" class="hidden"><span class="option-label">D) Cooling water</span></label></div></div>
+                    </div>
+                </div>
+
+                <!-- A2 -->
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">A2. True/False with best reason (4 marks)</h3>
+                    <div class="space-y-4">
+                        <div><p class="question-title">1. “Rf is unitless. / ค่า Rf ไม่มีหน่วย”</p><div class="mt-2 space-y-2"><label><input type="radio" name="a2_1" value="A" class="hidden"><span class="option-label">A) True—ratio of two distances</span></label><label><input type="radio" name="a2_1" value="B" class="hidden"><span class="option-label">B) True—percent value</span></label><label><input type="radio" name="a2_1" value="C" class="hidden"><span class="option-label">C) False—cm</span></label><label><input type="radio" name="a2_1" value="D" class="hidden"><span class="option-label">D) False—mm</span></label></div></div>
+                        <div><p class="question-title">2. “Stirring changes the solubility limit.” / “การกวนทำให้ ค่าละลายสูงสุด เปลี่ยน”</p><div class="mt-2 space-y-2"><label><input type="radio" name="a2_2" value="A" class="hidden"><span class="option-label">A) True, always</span></label><label><input type="radio" name="a2_2" value="B" class="hidden"><span class="option-label">B) False, it changes rate not limit</span></label><label><input type="radio" name="a2_2" value="C" class="hidden"><span class="option-label">C) True, if hot</span></label><label><input type="radio" name="a2_2" value="D" class="hidden"><span class="option-label">D) False, only gases</span></label></div></div>
+                        <div><p class="question-title">3. “Evaporation alone may trap impurities in the solid.” / “การระเหย อย่างเดียวอาจกักสิ่งเจือปนไว้ในของแข็ง”</p><div class="mt-2 space-y-2"><label><input type="radio" name="a2_3" value="A" class="hidden"><span class="option-label">A) True—rapid drying can entrap impurities</span></label><label><input type="radio" name="a2_3" value="B" class="hidden"><span class="option-label">B) True—because crystals are colder</span></label><label><input type="radio" name="a2_3" value="C" class="hidden"><span class="option-label">C) False—evaporation purifies most</span></label><label><input type="radio" name="a2_3" value="D" class="hidden"><span class="option-label">D) False—never happens</span></label></div></div>
+                        <div><p class="question-title">4. “Increasing pressure increases solubility of oxygen in water.” / “เพิ่ม ความดัน ทำให้ ออกซิเจน ละลายในน้ำมากขึ้น”</p><div class="mt-2 space-y-2"><label><input type="radio" name="a2_4" value="A" class="hidden"><span class="option-label">A) True—gases are pressure-dependent</span></label><label><input type="radio" name="a2_4" value="B" class="hidden"><span class="option-label">B) False—only solids change</span></label><label><input type="radio" name="a2_4" value="C" class="hidden"><span class="option-label">C) False—pressure is irrelevant</span></label><label><input type="radio" name="a2_4" value="D" class="hidden"><span class="option-label">D) True—only above 100 °C</span></label></div></div>
+                    </div>
+                </div>
+
+                <!-- A3 Matching -->
+                 <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">A3. Matching (4 marks)</h3>
+                    <p class="bilingual-text mb-4">Match 1–4 with A–E (one extra). / จับคู่ 1–4 กับ A–E (มีตัวเลือกเกิน)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p>1. Condenser / <span class="bilingual-text">คอนเดนเซอร์</span></p>
+                            <p>2. Desiccator / <span class="bilingual-text">โถดูดความชื้น</span></p>
+                            <p>3. Fractionating column / <span class="bilingual-text">คอลัมน์กลั่น</span></p>
+                            <p>4. Soxhlet extractor / <span class="bilingual-text">ซอกซ์เลตเอกซ์แทรกเตอร์</span></p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p>A. Provides repeated vapor–condense cycles</p>
+                            <p>B. Dries solids by absorbing moisture</p>
+                            <p>C. Cools vapor into liquid</p>
+                            <p>D. Separates immiscible liquids by density</p>
+                            <p>E. Continuous hot-solvent extraction</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 space-y-3">
+                         <div class="flex items-center space-x-4"><label for="a3_1" class="w-1/3">1. Condenser:</label> <select name="a3_1" class="w-2/3 p-2 border rounded-md"><option value="">Select...</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                         <div class="flex items-center space-x-4"><label for="a3_2" class="w-1/3">2. Desiccator:</label> <select name="a3_2" class="w-2/3 p-2 border rounded-md"><option value="">Select...</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                         <div class="flex items-center space-x-4"><label for="a3_3" class="w-1/3">3. Fractionating column:</label> <select name="a3_3" class="w-2/3 p-2 border rounded-md"><option value="">Select...</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                         <div class="flex items-center space-x-4"><label for="a3_4" class="w-1/3">4. Soxhlet extractor:</label> <select name="a3_4" class="w-2/3 p-2 border rounded-md"><option value="">Select...</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                    </div>
+                 </div>
+
+                <!-- A4 -->
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">A4. Context & calculation MCQs (5 marks)</h3>
+                    <div class="space-y-4">
+                        <div><p class="question-title">1. In a chromatogram, solvent front = 12.0 cm, dye moved = 7.8 cm. Rf = ?</p><div class="mt-2 space-y-2"><label><input type="radio" name="a4_1" value="A" class="hidden"><span class="option-label">A) 0.78</span></label><label><input type="radio" name="a4_1" value="B" class="hidden"><span class="option-label">B) 0.65</span></label><label><input type="radio" name="a4_1" value="C" class="hidden"><span class="option-label">C) 1.54</span></label><label><input type="radio" name="a4_1" value="D" class="hidden"><span class="option-label">D) 0.13</span></label></div></div>
+                        <div><p class="question-title">2. What is % m/v of 12 g solute in 150 mL solution?</p><div class="mt-2 space-y-2"><label><input type="radio" name="a4_2" value="A" class="hidden"><span class="option-label">A) 6.0%</span></label><label><input type="radio" name="a4_2" value="B" class="hidden"><span class="option-label">B) 7.5%</span></label><label><input type="radio" name="a4_2" value="C" class="hidden"><span class="option-label">C) 8.0%</span></label><label><input type="radio" name="a4_2" value="D" class="hidden"><span class="option-label">D) 12%</span></label></div></div>
+                        <div><p class="question-title">3. To prepare 250 mL of 30% v/v ethanol, volume of ethanol needed is…</p><div class="mt-2 space-y-2"><label><input type="radio" name="a4_3" value="A" class="hidden"><span class="option-label">A) 60 mL</span></label><label><input type="radio" name="a4_3" value="B" class="hidden"><span class="option-label">B) 75 mL</span></label><label><input type="radio" name="a4_3" value="C" class="hidden"><span class="option-label">C) 150 mL</span></label><label><input type="radio" name="a4_3" value="D" class="hidden"><span class="option-label">D) 175 mL</span></label></div></div>
+                        <div><p class="question-title">4. A mixture has 12 g salt + 108 g water → total 120 g. % m/m (salt) = ?</p><div class="mt-2 space-y-2"><label><input type="radio" name="a4_4" value="A" class="hidden"><span class="option-label">A) 8.0%</span></label><label><input type="radio" name="a4_4" value="B" class="hidden"><span class="option-label">B) 10.0%</span></label><label><input type="radio" name="a4_4" value="C" class="hidden"><span class="option-label">C) 12.0%</span></label><label><input type="radio" name="a4_4" value="D" class="hidden"><span class="option-label">D) 90.0%</span></label></div></div>
+                        <div><p class="question-title">5. Dilution: 80 mL of 25% solution diluted to 400 mL. Final concentration =</p><div class="mt-2 space-y-2"><label><input type="radio" name="a4_5" value="A" class="hidden"><span class="option-label">A) 2.0%</span></label><label><input type="radio" name="a4_5" value="B" class="hidden"><span class="option-label">B) 4.0%</span></label><label><input type="radio" name="a4_5" value="C" class="hidden"><span class="option-label">C) 5.0%</span></label><label><input type="radio" name="a4_5" value="D" class="hidden"><span class="option-label">D) 10.0%</span></label></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <section id="sectionB">
+                <h2 class="section-header">SECTION B — Open-ended (12 marks)</h2>
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">B1. One–two word answers (6 marks)</h3>
+                    <div class="space-y-4">
+                        <div><label class="question-title" for="b1_1">1. Desired outcome of recrystallization: / <span class="bilingual-text">ผลลัพธ์ที่ต้องการของ การตกผลึกใหม่:</span></label><input type="text" name="b1_1" class="mt-1 block w-full p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="b1_2">2. Gas causing fizz in soda: / <span class="bilingual-text">ก๊าซที่ทำให้โซดามีฟอง:</span></label><input type="text" name="b1_2" class="mt-1 block w-full p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="b1_3">3. Device that measures volume in distillation cooling circuit: / <span class="bilingual-text">อุปกรณ์วัดปริมาตรในระบบหล่อเย็น:</span></label><input type="text" name="b1_3" class="mt-1 block w-full p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="b1_4">4. In chromatography, distance for Rf denominator is: / <span class="bilingual-text">ระยะใน ส่วนล่าง ของ Rf คือ:</span></label><input type="text" name="b1_4" class="mt-1 block w-full p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="b1_5">5. Fraction collected lowest in crude-oil tower: / <span class="bilingual-text">ส่วนที่เก็บ ล่างสุด ในหอกลั่น:</span></label><input type="text" name="b1_5" class="mt-1 block w-full p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="b1_6">6. Component present in smaller amount: / <span class="bilingual-text">องค์ประกอบที่มีปริมาณ น้อยกว่า:</span></label><input type="text" name="b1_6" class="mt-1 block w-full p-2 border rounded-md"></div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">B2. Short reasoning (6 marks)</h3>
+                    <div class="space-y-6">
+                        <div><label class="question-title" for="b2_1">1. Why is granulated sugar faster to dissolve than a cube? <span class="bilingual-text">อธิบายเรื่อง พื้นที่ผิว</span></label><textarea name="b2_1" rows="3" class="mt-1 block w-full p-2 border rounded-md"></textarea></div>
+                        <div><label class="question-title" for="b2_2">2. Why can steam distillation protect heat-sensitive substances? <span class="bilingual-text">อธิบายเรื่อง อุณหภูมิเดือดเชิงผลร่วม</span></label><textarea name="b2_2" rows="3" class="mt-1 block w-full p-2 border rounded-md"></textarea></div>
+                        <div><label class="question-title" for="b2_3">3. Why is % v/v more suitable than % m/v for ethanol–water? <span class="bilingual-text">อธิบายเหตุผลด้าน ของเหลว-ของเหลว</span></label><textarea name="b2_3" rows="3" class="mt-1 block w-full p-2 border rounded-md"></textarea></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- SECTION C -->
+            <section id="sectionC">
+                <h2 class="section-header">SECTION C — Data & Visuals (17 marks)</h2>
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">C1. Table read-off (5 marks)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <caption class="caption-bottom p-2 text-xs text-gray-600">Table 1. Beakers prepared in lab / <span class="bilingual-text">ตารางที่ 1 บีกเกอร์ในห้องปฏิบัติการ</span></caption>
+                            <thead class="bg-gray-100"><tr><th>Beaker</th><th>Mass of solute (g)</th><th>Final solution volume (mL)</th><th>Mixture</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>9</td><td>150</td><td>NaCl in water</td></tr>
+                                <tr class="bg-gray-50"><td>2</td><td>12</td><td>100</td><td>Sugar in water</td></tr>
+                                <tr><td>3</td><td>18</td><td>200</td><td>CuSO₄ in water</td></tr>
+                                <tr class="bg-gray-50"><td>4</td><td>—</td><td>—</td><td>Ethanol + water (liquid–liquid)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-4 mt-4">
+                        <div><label class="question-title" for="c1_1">1. % m/v of Beaker 2 = ________ %</label><input type="text" name="c1_1" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c1_2">2. Which beaker is most concentrated? (write number) ________</label><input type="text" name="c1_2" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c1_3">3. Best method to obtain CuSO₄ crystals from Beaker 3: ____________</label><input type="text" name="c1_3" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c1_4">4. For Beaker 4, the most suitable unit is % __ / __ (fill v or m).</label><input type="text" name="c1_4" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3 class="font-semibold text-lg mb-4 text-gray-700">C2. Mini-graphs / trends (12 marks)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <caption class="caption-bottom p-2 text-xs text-gray-600">Table 2. Solubility (g / 100 g water) / <span class="bilingual-text">ความละลาย (กรัม/น้ำ 100 กรัม)</span></caption>
+                            <thead class="bg-gray-100"><tr><th>Temp (°C)</th><th>KNO₃</th><th>KBr</th><th>CuSO₄</th><th>CO₂ (gas)</th></tr></thead>
+                            <tbody>
+                                <tr><td>30</td><td>45</td><td>58</td><td>26</td><td>1.5</td></tr>
+                                <tr class="bg-gray-50"><td>50</td><td>85</td><td>70</td><td>34</td><td>1.1</td></tr>
+                                <tr><td>70</td><td>140</td><td>80</td><td>40</td><td>0.8</td></tr>
+                                <tr class="bg-gray-50"><td>90</td><td>210</td><td>92</td><td>52</td><td>0.6</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-4 mt-4">
+                        <div><label class="question-title" for="c2_1">1. Which solid shows the steepest increase with temperature? ____________</label><input type="text" name="c2_1" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c2_2">2. At 70 °C, which solute is most soluble? ____________</label><input type="text" name="c2_2" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c2_3">3. A solution saturated with KBr at 90 °C (100 g water) cools to 50 °C. How many grams crystallize? ________ g</label><input type="text" name="c2_3" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c2_4">4. Which entry shows decreasing solubility as temperature rises? ____________</label><input type="text" name="c2_4" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c2_5">5. Will 28 g CuSO₄ fully dissolve in 100 g water at 30 °C? (Yes/No) ________</label><input type="text" name="c2_5" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                        <div><label class="question-title" for="c2_6">6. Which solute is best recovered by cooling crystallization from hot solution? ____________</label><input type="text" name="c2_6" class="mt-1 block w-full md:w-1/2 p-2 border rounded-md"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <button type="submit" class="submit-btn mt-6">Submit & Grade Test</button>
+        </form>
+
+        <!-- GRADING & REFLECTION SECTION -->
+        <div id="reportSection" class="report-section">
+            <div class="report-card">
+                 <h2 class="section-header">Grading Report & Reflection</h2>
+                 <div class="text-center p-6 bg-blue-100 rounded-lg mb-6">
+                    <p class="text-lg text-gray-700">Your final score is:</p>
+                    <p id="totalScore" class="text-5xl font-bold text-blue-600 my-2">0 / 50</p>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+                        <div id="scoreBar" class="bg-blue-500 h-4 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                         <h3 class="font-bold text-xl mb-3 text-green-600">Strengths</h3>
+                         <ul id="strengthsList" class="feedback-list space-y-2 text-gray-700"></ul>
+                    </div>
+                     <div>
+                         <h3 class="font-bold text-xl mb-3 text-red-600">Weaknesses</h3>
+                         <ul id="weaknessesList" class="feedback-list weakness space-y-2 text-gray-700"></ul>
+                    </div>
+                </div>
+               
+                <div>
+                     <h3 class="font-bold text-xl mb-3 text-amber-600">Areas for Improvement</h3>
+                     <ul id="improvementList" class="feedback-list improvement space-y-2 text-gray-700"></ul>
+                </div>
+                
+                <div class="mt-8">
+                    <h3 class="font-bold text-xl mb-4">Detailed Breakdown</h3>
+                    <div class="overflow-x-auto rounded-lg border">
+                       <table id="resultsTable" class="min-w-full">
+                           <thead class="bg-gray-50">
+                               <tr>
+                                   <th class="p-3 text-sm font-semibold tracking-wide text-left">Question</th>
+                                   <th class="p-3 text-sm font-semibold tracking-wide text-left">Your Answer</th>
+                                   <th class="p-3 text-sm font-semibold tracking-wide text-left">Correct Answer</th>
+                                   <th class="p-3 text-sm font-semibold tracking-wide text-left">Marks</th>
+                               </tr>
+                           </thead>
+                           <tbody></tbody>
+                       </table>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const answers = {
+                // Section A
+                a1_1: "B", a1_2: "A", a1_3: "B", a1_4: "B", a1_5: "B", a1_6: "B", a1_7: "B", a1_8: "B",
+                a2_1: "A", a2_2: "B", a2_3: "A", a2_4: "A",
+                a3_1: "C", a3_2: "B", a3_3: "A", a3_4: "E",
+                a4_1: "B", a4_2: "C", a4_3: "B", a4_4: "B", a4_5: "C",
+                // Section B
+                b1_1: "Pure crystals", b1_2: "CO2", b1_3: "Measuring cylinder", b1_4: "Solvent front distance", b1_5: "Bitumen", b1_6: "Solute",
+                b2_1: "Greater surface area", b2_2: "Lowers boiling temperature", b2_3: "Both are liquids",
+                // Section C
+                c1_1: "12", c1_2: "2", c1_3: "Crystallization", c1_4: "v/v",
+                c2_1: "KNO3", c2_2: "KNO3", c2_3: "22", c2_4: "CO2", c2_5: "No", c2_6: "KNO3"
+            };
+
+            const marksConfig = {
+                a1: { count: 8, points: 1 },
+                a2: { count: 4, points: 1 },
+                a3: { count: 4, points: 1 },
+                a4: { count: 5, points: 1 },
+                b1: { count: 6, points: 1 },
+                b2: { count: 3, points: 2 },
+                c1: { count: 4, points: [1, 1, 1, 2] }, // Special case for C1, last question worth 2
+                c2: { count: 6, points: 2 }
+            };
+            
+            const formData = new FormData(event.target);
+            const userAnswers = {};
+            for (let [key, value] of formData.entries()) {
+                userAnswers[key] = value;
+            }
+
+            let totalScore = 0;
+            const sectionScores = { A: 0, B: 0, C: 0 };
+            const topicPerformance = {
+                concepts: { correct: 0, total: 0, questions: ['a1_1','a1_2','a1_3','a1_4','a1_5','a1_6','a1_7','a1_8','a2_1','a2_2','a2_3','a2_4', 'a3_1','a3_2','a3_3','a3_4']},
+                calculations: { correct: 0, total: 0, questions: ['a4_1','a4_2','a4_3','a4_4','a4_5']},
+                reasoning: { correct: 0, total: 0, questions: ['b2_1','b2_2','b2_3']},
+                data: { correct: 0, total: 0, questions: ['c1_1','c1_2','c1_3','c1_4','c2_1','c2_2','c2_3','c2_4','c2_5','c2_6']}
+            };
+
+            const resultsTableBody = document.getElementById('resultsTable').querySelector('tbody');
+            resultsTableBody.innerHTML = '';
+
+            // This function checks text-based answers more flexibly
+            const checkTextAnswer = (userAns, correctAns) => {
+                if (!userAns || !correctAns) return false;
+                const formattedUserAns = userAns.trim().toLowerCase().replace(/[\s\-\/]/g, '');
+                const formattedCorrectAns = correctAns.trim().toLowerCase().replace(/[\s\-\/]/g, '');
+                return formattedUserAns.includes(formattedCorrectAns) || formattedCorrectAns.includes(formattedUserAns);
+            };
+            
+            // Loop through all questions to grade
+            for (const key in answers) {
+                const userAnswer = userAnswers[key] || "Not Answered";
+                const correctAnswer = answers[key];
+                const section = key.substring(0, 1);
+                const subSection = key.substring(0, 2);
+                const qNum = parseInt(key.split('_')[1], 10);
+                
+                let marks = 0;
+                let isCorrect = false;
+
+                // Determine if the answer is correct
+                if(key.startsWith('b') || key.startsWith('c')) {
+                    isCorrect = checkTextAnswer(userAnswer, correctAnswer);
+                } else {
+                    isCorrect = userAnswer.toUpperCase() === correctAnswer.toUpperCase();
+                }
+
+                // Award points
+                if (isCorrect) {
+                    if (subSection === 'c1' && Array.isArray(marksConfig.c1.points)) {
+                        marks = marksConfig.c1.points[qNum-1] || 1;
+                    } else {
+                        marks = marksConfig[subSection].points || 1;
+                    }
+                }
+                
+                totalScore += marks;
+                sectionScores[section.toUpperCase()] += marks;
+
+                 // Track topic performance
+                for (const topic in topicPerformance) {
+                    if(topicPerformance[topic].questions.includes(key)) {
+                        topicPerformance[topic].total++;
+                        if(isCorrect) topicPerformance[topic].correct++;
+                    }
+                }
+
+                // Populate results table
+                const row = resultsTableBody.insertRow();
+                row.className = isCorrect ? 'correct-answer-cell' : 'incorrect-answer-cell';
+                row.innerHTML = `
+                    <td class="p-3 text-sm text-gray-700">${key.replace('_', '.').toUpperCase()}</td>
+                    <td class="p-3 text-sm text-gray-700">${userAnswer}</td>
+                    <td class="p-3 text-sm text-gray-700">${correctAnswer}</td>
+                    <td class="p-3 text-sm font-bold text-gray-800">${marks}</td>
+                `;
+            }
+
+            // Display score and show report
+            document.getElementById('totalScore').textContent = `${totalScore} / 50`;
+            const scorePercentage = (totalScore / 50) * 100;
+            document.getElementById('scoreBar').style.width = `${scorePercentage}%`;
+
+            generateReflection(sectionScores, topicPerformance);
+
+            document.getElementById('reportSection').style.display = 'block';
+            document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function generateReflection(sectionScores, topicPerformance) {
+            const strengthsList = document.getElementById('strengthsList');
+            const weaknessesList = document.getElementById('weaknessesList');
+            const improvementList = document.getElementById('improvementList');
+            strengthsList.innerHTML = '';
+            weaknessesList.innerHTML = '';
+            improvementList.innerHTML = '';
+            
+            const addToList = (list, text) => {
+                const li = document.createElement('li');
+                li.textContent = text;
+                list.appendChild(li);
+            };
+
+            // Section-wise analysis
+            if(sectionScores.A >= 18) addToList(strengthsList, 'Excellent grasp of multiple-choice questions.');
+            if(sectionScores.A < 12) addToList(weaknessesList, 'Difficulty with core concepts and quick recall in multiple-choice questions.');
+            
+            if(sectionScores.B >= 10) addToList(strengthsList, 'Strong ability to provide short answers and reasoning.');
+            if(sectionScores.B < 7) addToList(weaknessesList, 'Struggled with providing concise answers and scientific reasoning.');
+            
+            if(sectionScores.C >= 14) addToList(strengthsList, 'Great performance in data interpretation and analysis.');
+            if(sectionScores.C < 9) addToList(weaknessesList, 'Challenges in interpreting data from tables and graphs.');
+
+            // Topic-wise analysis
+            if(topicPerformance.concepts.correct / topicPerformance.concepts.total > 0.8) addToList(strengthsList, 'Solid understanding of core scientific concepts and terminology.');
+            if(topicPerformance.calculations.correct / topicPerformance.calculations.total > 0.8) addToList(strengthsList, 'Proficient in performing scientific calculations (%m/v, Rf, etc.).');
+            if(topicPerformance.data.correct / topicPerformance.data.total > 0.8) addToList(strengthsList, 'Adept at reading and interpreting scientific data.');
+
+            if(topicPerformance.concepts.correct / topicPerformance.concepts.total < 0.6) addToList(improvementList, 'Review fundamental concepts like solubility, phases of matter, and separation techniques.');
+            if(topicPerformance.calculations.correct / topicPerformance.calculations.total < 0.6) addToList(improvementList, 'Practice concentration calculations (% m/v, % m/m, % v/v), dilutions, and calculating Rf values.');
+            if(topicPerformance.reasoning.correct / topicPerformance.reasoning.total < 0.6) addToList(improvementList, 'Focus on explaining the "why" behind scientific phenomena (e.g., surface area effects, distillation principles).');
+            if(topicPerformance.data.correct / topicPerformance.data.total < 0.6) addToList(improvementList, 'Spend time analyzing tables and graphs to identify trends, compare values, and draw conclusions.');
+            
+            if(strengthsList.children.length === 0) addToList(strengthsList, 'Keep practicing to build confidence across all areas.');
+            if(weaknessesList.children.length === 0 && improvementList.children.length === 0) addToList(improvementList, 'Excellent work! Challenge yourself with more advanced problems to deepen your understanding.');
+        }
+
+    </script>
+</body>
+</html>
+
